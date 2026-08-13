@@ -1,0 +1,5 @@
+test-server/
+# Spigot
+spigot.jar
+# .class
+bin/

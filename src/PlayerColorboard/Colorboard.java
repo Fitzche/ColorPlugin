@@ -3,10 +3,7 @@ package PlayerColorboard;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Team;
-
-import net.minecraft.server.v1_8_R1.Scoreboard;
 
 public class Colorboard {
 	public org.bukkit.scoreboard.Scoreboard board;
@@ -32,7 +29,6 @@ public class Colorboard {
 	
 	public Colorboard(Player p) {
 		board = Bukkit.getScoreboardManager().getNewScoreboard();
-		Objective objective = board.registerNewObjective("teams", "dummy");
 		
 		RED = board.registerNewTeam("RED");
 		RED.setPrefix(ChatColor.RED.toString());
