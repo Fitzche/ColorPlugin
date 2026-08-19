@@ -48,4 +48,4 @@ jar cf uhc-color.jar -C bin . -C . plugin.yml
 
 # License
 
-This plugin is licensed under TODO!
+This plugin is licensed under [MIT](./LICENSE-MIT) license.
