@@ -10,23 +10,22 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.material.Wool;
-
+import java.util.List;
 import PlayerColorboard.Colorboard;
 import fr.fitzche.uhc_color.Main;
 import net.md_5.bungee.api.ChatColor;
-import net.minecraft.server.v1_8_R1.Material;
 
 public class chooseColorGui implements Listener {
 	
 	public Inventory inv;
 	public Colorboard colorB;
-	public Player player;
+	public List<Player> targets;
 	
 	@Deprecated
-	public chooseColorGui(Colorboard colorB, Player player) {
+	public chooseColorGui(Colorboard colorB, List<Player> targets) {
 		Main.serv.getPluginManager().registerEvents(this, Main.getPlugin());
 		
-		this.player = player;
+		this.targets = targets;
 		this.colorB = colorB;
 		this.inv = Bukkit.createInventory(null, 9, "C"+ChatColor.YELLOW+"o"+ChatColor.DARK_BLUE+"l"+ChatColor.AQUA+"o"+ChatColor.GREEN+"r");
 		
@@ -110,7 +109,9 @@ public class chooseColorGui implements Listener {
 			//System.out.println(e.getCurrentItem().getItemMeta().getDisplayName()+"/"+item.getItemMeta().getDisplayName());
 			if (e.getCurrentItem().getItemMeta().getDisplayName() == item.getItemMeta().getDisplayName()) {
 				//System.out.println("reussi");
-				this.colorB.ColorPlayer(player, item.getItemMeta().getDisplayName());
+				for (Player target: targets) {
+					this.colorB.ColorPlayer(target, item.getItemMeta().getDisplayName());
+				}
 			}
 		}
 		e.setCancelled(true);

@@ -1,0 +1,7 @@
+test-server/
+# Spigot
+spigot.jar
+/spigot.jar
+# .class
+bin/
+.DS_Store

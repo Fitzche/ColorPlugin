@@ -1,6 +1,7 @@
 package fr.fitzche.uhc_color.Gui;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -15,7 +16,6 @@ import org.bukkit.inventory.meta.SkullMeta;
 import PlayerColorboard.Colorboard;
 import fr.fitzche.uhc_color.Main;
 import net.md_5.bungee.api.ChatColor;
-import net.md_5.bungee.api.chat.ClickEvent.Action;
 
 public class PlayerGui implements Listener{
 	Inventory inv;
@@ -25,8 +25,6 @@ public class PlayerGui implements Listener{
 		
 		Main.serv.getPluginManager().registerEvents(this, Main.getPlugin());
 
-		
-		
 		this.ply = ply;
 		this.inv = Bukkit.createInventory(null, 36,  "C"+ChatColor.YELLOW+"o"+ChatColor.DARK_BLUE+"l"+ChatColor.AQUA+"o"+ChatColor.GREEN+"r");
 		int x = 0;
@@ -80,7 +78,6 @@ public class PlayerGui implements Listener{
 		e.setCancelled(true);
 		for (ItemStack item:this.inv.getContents()) {
 			
-			//System.out.println("test2");
 			if (item != null) {
 				if (e.getCurrentItem().getItemMeta().getDisplayName() == item.getItemMeta().getDisplayName()) {
 				e.getWhoClicked().closeInventory();
@@ -97,7 +94,10 @@ public class PlayerGui implements Listener{
 				} else {
 					board = Main.getPlayerBoard(player);
 				}
-				chooseColorGui gui = new chooseColorGui(board, Main.getPlayer(item.getItemMeta().getDisplayName()));
+				List<Player> target = new ArrayList<>();
+				target.add(Main.getPlayer(item.getItemMeta().getDisplayName()));
+
+				chooseColorGui gui = new chooseColorGui(board, target);
 				player.openInventory(gui.inv);
 				
 
